@@ -1,0 +1,9 @@
+id: sc
+type: Court
+name: Supreme Court of India
+level: Union
+domains: [justice]
+official_ids: {}
+status: stub
+sources:
+  - {doc: constitution, locator: "Art.124"}

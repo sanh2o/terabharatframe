@@ -1,0 +1,13 @@
+id: state-mizoram
+type: Body
+kind: instance
+instance_of: state
+name: Mizoram
+level: State
+domains: []
+official_ids:
+  lgd: '15'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 15

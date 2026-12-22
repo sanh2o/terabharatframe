@@ -1,0 +1,13 @@
+id: state-tamil-nadu
+type: Body
+kind: instance
+instance_of: state
+name: Tamil Nadu
+level: State
+domains: []
+official_ids:
+  lgd: '33'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 33

@@ -1,0 +1,21 @@
+name: edge
+version: 0
+doc: "A typed link. Files in links/<group>.yaml hold `edges: [...]`. Key (type, from, to) is unique."
+edge_types:
+  appeals_to: {from: node, to: node, doc: "An order of `from` can be appealed to `to`"}
+  empowers:   {from: doc,  to: node, doc: "The document grants `to` a power; `locator` says where"}
+  amends:     {from: doc,  to: doc}
+  supersedes: {from: doc,  to: doc}
+fields:
+  type:       {type: enum, values: [appeals_to, empowers, amends, supersedes], required: true}
+  from:       {type: slug, required: true}
+  to:         {type: slug, required: true}
+  locator:    {type: str, doc: "For empowers/amends: section or para in `from`"}
+  power:      {type: str, doc: "For empowers: one-line name of the power"}
+  conditions: {type: str, doc: "When the edge applies, e.g. a class of cases"}
+  basis:      {type: list, item: {$def: basis}}
+  status:     {$def: status}
+  valid_from: {type: date}
+  valid_to:   {type: date}
+  verified:   {$def: verified}
+  notes:      {type: str}

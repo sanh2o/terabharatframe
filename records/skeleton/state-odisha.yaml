@@ -1,0 +1,13 @@
+id: state-odisha
+type: Body
+kind: instance
+instance_of: state
+name: Odisha
+level: State
+domains: []
+official_ids:
+  lgd: '21'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 21

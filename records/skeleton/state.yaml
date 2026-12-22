@@ -1,0 +1,12 @@
+id: state
+type: Body
+kind: class
+name: State
+level: State
+domains: []
+official_ids: {}
+status: sourced
+sources:
+  - {doc: constitution, locator: "Art.1"}
+  - {doc: constitution, locator: "First Schedule, Part I"}
+notes: Class. The 28 States are instances (instance_of state), generated from lgd-states by scripts/import_lgd_states.py.

@@ -1,0 +1,21 @@
+name: node
+version: 0.1
+doc: One govt body, office or court. One file per node, skeleton/<id>.yaml.
+fields:
+  id:           {type: slug, required: true, doc: "Stable, equals the file name, never reused"}
+  type:         {type: enum, values: [Body, Office, Court], required: true}
+  kind:         {type: enum, values: [class, instance],
+                 doc: "Default instance. A class (e.g. High Court) carries the edges; its instances inherit them"}
+  instance_of:  {type: ref, to: node, doc: "For an instance: its class (same type and level)"}
+  name:         {type: str, required: true}
+  aka:          {type: list, item: {type: str}}
+  level:        {type: enum, values: [Union, State, District, SubDistrict, Local], required: true}
+  domains:      {type: list, required: true, item: {type: ref, to: domain}, doc: "Codes from schema/domains.yaml"}
+  parent:       {type: ref, to: node, doc: "Administrative parent; omit for roots"}
+  official_ids: {type: map, doc: "scheme -> code, e.g. lgd, igod; may be empty while stub"}
+  status:       {$def: status}
+  sources:      {type: list, item: {$def: basis}, doc: "What establishes this node"}
+  valid_from:   {type: date}
+  valid_to:     {type: date}
+  verified:     {$def: verified}
+  notes:        {type: str}

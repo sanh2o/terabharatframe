@@ -1,0 +1,13 @@
+id: it-ao-faceless
+type: Office
+name: Assessing Officer (faceless)
+aka: [AO]
+level: Union
+domains: [tax]
+parent: nafac-au
+official_ids: {}
+status: sourced
+sources:
+  - {doc: it-act-1961, locator: "s.2(7A)", note: "Definition of Assessing Officer"}
+  - {doc: it-act-1961, locator: "s.144B"}
+notes: 2025 Act sections to map at corpus seed.

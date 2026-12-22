@@ -1,0 +1,10 @@
+id: dla
+type: Body
+name: Department of Legal Affairs
+level: Union
+domains: [justice]
+parent: molj
+official_ids: {}
+status: stub
+sources:
+  - {doc: aobr-1961, locator: "Second Schedule, Ministry of Law and Justice, Department of Legal Affairs"}

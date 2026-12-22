@@ -1,0 +1,11 @@
+id: cbdt
+type: Body
+name: Central Board of Direct Taxes
+aka: [CBDT]
+level: Union
+domains: [tax]
+parent: dor
+official_ids: {}
+status: sourced
+sources:
+  - {doc: cbr-act-1963, locator: "s.3"}

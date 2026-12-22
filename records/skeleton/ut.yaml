@@ -1,0 +1,13 @@
+id: ut
+type: Body
+kind: class
+name: Union territory
+level: State
+domains: []
+official_ids: {}
+status: sourced
+sources:
+  - {doc: constitution, locator: "Art.239"}
+  - {doc: constitution, locator: "First Schedule, Part II"}
+notes: Class, level State as in LGD (UTs sit at the state tier). The 8 UTs are instances (instance_of ut), generated from
+  lgd-states by scripts/import_lgd_states.py.

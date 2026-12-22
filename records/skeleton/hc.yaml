@@ -1,0 +1,11 @@
+id: hc
+type: Court
+kind: class
+name: High Court
+level: State
+domains: [justice]
+official_ids: {}
+status: stub
+sources:
+  - {doc: constitution, locator: "Art.214"}
+notes: Class. The 25 High Courts become instances (instance_of hc) in step 2 and inherit its appeal edges.

@@ -1,0 +1,17 @@
+# W1 Income-tax: who may appeal to whom, and what empowers the AO. 1961 Act sections; 2025 Act to map at corpus seed.
+edges:
+  - {type: appeals_to, from: it-ao-faceless, to: it-cit-a, status: sourced,
+     basis: [{doc: it-act-1961, locator: "s.246A"}]}
+  - {type: appeals_to, from: it-ao-faceless, to: it-jcit-a, status: sourced,
+     conditions: "Orders by an AO below the rank of Joint Commissioner, not passed by or with approval of an authority above Deputy Commissioner; CBDT may exclude cases or classes of cases (s.246(6))",
+     basis: [{doc: it-act-1961, locator: "s.246"}]}
+  - {type: appeals_to, from: it-cit-a, to: itat, status: sourced,
+     basis: [{doc: it-act-1961, locator: "s.253"}]}
+  - {type: appeals_to, from: it-jcit-a, to: itat, status: sourced,
+     basis: [{doc: it-act-1961, locator: "s.253"}]}
+  - {type: appeals_to, from: itat, to: hc, status: sourced,
+     conditions: "Substantial question of law",
+     basis: [{doc: it-act-1961, locator: "s.260A"}]}
+  - {type: appeals_to, from: hc, to: sc, status: sourced,
+     basis: [{doc: it-act-1961, locator: "s.261"}, {doc: constitution, locator: "Art.136", note: "Special leave"}]}
+  - {type: empowers, from: it-act-1961, to: it-ao-faceless, locator: "s.144B", power: "Faceless assessment", status: sourced}

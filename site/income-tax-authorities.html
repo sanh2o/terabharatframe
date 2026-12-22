@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Income-tax Authorities Scope</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference chart for people who read statutes, every box cited
+   IDEA the ranked schedule of authorities in the Act (s.236), printed as a ruled table you can query
+   PICTURE the 12-rung ladder in three title lanes; pick a power and the ranks that hold it light up
+   COLOUR stone ground, black ink, white panels, brick for "holds this power"; night #171513
+   TYPE Schibsted Grotesk 800 titles, 400/500 text
+   LAYOUT laptop: ladder left, scope list and its text right; phone: title, scope chips, ladder, then route and table */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#ece8e2);--panel:light-dark(#fff,#211e1b);--rule:light-dark(#cfcac2,#3a352f);--mute:light-dark(#5d5850,#a39d94);--brick:light-dark(#c8371e,#e5583c);--on:light-dark(#fff,#170b07);--tint:light-dark(#f6e3de,#3a1f19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
+.lead{font-size:17px;max-width:68ch;margin:0}
+.status{margin:14px 0 0;font-size:14px;color:var(--mute);max-width:80ch}
+.status b{color:var(--ink);font-weight:500}
+.top{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:26px}
+.ladder{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:14px}
+.lhead,.rung{display:grid;grid-template-columns:5.2em repeat(3,minmax(0,1fr));gap:6px}
+.lhead{font-size:13px;color:var(--mute);padding:0 0 8px;border-bottom:2px solid var(--ink)}
+.rung{padding:6px 0;border-bottom:1px solid var(--rule);align-items:stretch}
+.rung:last-child{border-bottom:0}
+.cl{font-size:13px;color:var(--mute);line-height:1.25;padding-top:7px;white-space:nowrap}
+.cl b{color:var(--ink);font-weight:700;font-size:14px}
+.cell{border:1px solid var(--rule);border-radius:3px;padding:6px 8px;font-size:14px;line-height:1.25;transition:background .2s,color .2s,border-color .2s}
+.cell.on{background:var(--brick);border-color:var(--brick);color:var(--on);font-weight:500}
+.cell.cond{border:2px dashed var(--brick);background:var(--tint)}
+.cell.gone{border-style:dotted;color:var(--mute);font-size:13px}
+.blank{border:0}
+.s2{grid-column:span 2}.s3{grid-column:span 3}
+.side{position:sticky;top:16px;display:grid;gap:14px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{font:inherit;font-size:15px;text-align:left;min-height:44px;padding:9px 12px;border:1px solid var(--rule);border-radius:3px;background:var(--panel);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.chip span{font-size:13px;color:var(--mute);white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.chip[aria-checked=true]{border:2px solid var(--brick);font-weight:500}
+.detail{background:var(--panel);border-left:4px solid var(--brick);padding:12px 14px;font-size:15px}
+.detail h3{margin:0 0 4px;font-size:17px}
+.detail .cite{font-size:13px;color:var(--mute);margin:0 0 6px}
+.detail p{margin:0}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:18px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.k1{background:var(--brick)}.k2{border:2px dashed var(--brick);background:var(--tint)}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:18px}
+.stop{position:relative;padding:14px 16px 14px 0;border-top:6px solid var(--ink)}
+.stop:after{content:"";position:absolute;top:-12px;right:-2px;border:9px solid transparent;border-left:12px solid var(--ink)}
+.stop:last-child:after{display:none}
+.stop h3{margin:0 0 2px;font-size:17px;line-height:1.2}
+.stop .cite{font-size:13px;color:var(--mute);margin:0 0 6px}
+.stop p{margin:0 0 6px;font-size:15px}
+.aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
+.aside div{background:var(--panel);border:1px solid var(--rule);padding:12px 14px;font-size:15px;border-radius:4px}
+.aside b{display:block;font-size:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px}
+th{font-size:13px;font-weight:500;color:var(--mute);text-align:left;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:8px 10px;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:14px}
+.cols ul{margin:0;padding-left:1.1em}.cols li{margin-bottom:6px}
+code{font-size:13px;overflow-wrap:anywhere}
+.alt{background:var(--panel)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.chips{flex-direction:row;flex-wrap:wrap}.chip{flex:1 1 15em}.route{grid-template-columns:minmax(0,1fr)}.stop{border-top:0;border-left:6px solid var(--ink);padding:4px 0 14px 16px}.stop:after{top:auto;bottom:-4px;left:-12px;right:auto;border:9px solid transparent;border-top:12px solid var(--ink)}}
+@media(max-width:600px){.lhead,.rung{grid-template-columns:3.4em repeat(3,minmax(0,1fr));gap:4px}.cell{font-size:13px;padding:5px}.cl small{display:none}.aside,.cols{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+@media(prefers-reduced-motion:reduce){.cell{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Income-tax authorities of India, by rank and by power</h1>
+<p class="lead">The Income-tax Act, 2025 ranks twelve classes of authority, from the Central Board of Direct Taxes down to Inspectors (s.236). A rank alone carries few powers. Each power goes to the groups of ranks the Act names, so pick a power to see which ranks hold it.</p>
+<p class="status"><b>Sourced, not yet verified by a person.</b> Every box and claim was checked on 6 Dec 2026 against the Income-tax Act, 2025 (as amended by Finance Act, 2026) and the Income-tax Act, 1961 (as amended by Finance Act, 2026), copies held in TeraBharatframe. 1961 sections are given for earlier years.</p>
+
+<div class="top">
+<div class="ladder" role="img" aria-label="The twelve classes of income-tax authority in s.236, in three lanes of titles; the ranks holding the chosen power are highlighted">
+<div class="lhead"><span>Clause</span><span>Director titles</span><span>Commissioner titles</span><span>Appeals titles</span></div>
+<div id="rungs"></div>
+<div class="key"><span><i class="k1"></i>holds the power</span><span><i class="k2"></i>only when directed or authorised</span></div>
+</div>
+<div class="side">
+<div class="chips" id="chips" role="radiogroup" aria-label="Choose a power"></div>
+<div class="detail" id="detail" aria-live="polite"></div>
+</div>
+</div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+<h2>One case, from assessment to the Supreme Court</h2>
+<p class="lead">Each step can be taken only on the ground the section allows. The Board may instruct every authority below it, but not to decide a case a particular way, and not to interfere with an appeals officer's discretion (s.239(2)).</p>
+<div class="route" id="route"></div>
+<div class="aside">
+<div><b>Dispute Resolution Panel</b>s.275 (1961: s.144C). For an eligible assessee the AO first sends a draft order; the assessee may object to a panel of three Principal Commissioners or Commissioners.</div>
+<div><b>Revision by the department</b>s.377, s.378 (1961: s.263, s.264). A Principal Chief Commissioner, Chief Commissioner, Principal Commissioner or Commissioner may revise an AO's order that is erroneous and prejudicial to revenue, or other orders of subordinates.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Where each rule sits in both Acts</h2>
+<p class="lead">The 1961 and 2025 sections are paired by matching headings, checked in both texts. This is not the CBDT's official mapping table.</p>
+<div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Rule</th><th>2025 Act</th><th>1961 Act</th><th>What it settles</th></tr></thead><tbody id="xwalk"></tbody></table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>What the chart does not show</h2>
+<div class="cols">
+<ul>
+<li><b>Who reports to whom in practice.</b> The Board fixes subordination by notification (s.238) and spreads jurisdiction by area, persons, incomes or cases (s.241). The ladder is the Act's ranking, not the field organisation of regions, ranges, circles and wards. Those notifications are not in the corpus yet.</li>
+<li><b>One class was dropped.</b> 1961 s.116(d) listed Deputy Commissioners of Income-tax (Appeals). 2025 s.236(h) does not.</li>
+<li><b>The Board itself</b> is constituted under the Central Boards of Revenue Act, 1963, s.3(1), with up to seven members (s.3(2)).</li>
+</ul>
+<ul>
+<li><b>Sources held</b> (sha256 prefix): Income-tax Act 2025 v1 <code>ee2a3219</code>; Income-tax Act 1961 v2 <code>73d264fd</code>; Central Boards of Revenue Act 1963 v1 <code>347633d5</code>. The two Income-tax Acts are Income Tax Department prints, taken via a browser download.</li>
+<li><b>Verified</b> means a person has read each citation and accepted it. Nothing here is marked verified yet.</li>
+</ul>
+</div>
+</div></section>
+
+<script>
+{
+const rows=[
+ ['a','a',[['cbdt','Central Board of Direct Taxes',3]]],
+ ['b','aa',[['prdg','Principal Director General'],['prcc','Principal Chief Commissioner'],0]],
+ ['c','b',[['dg','Director General'],['cc','Chief Commissioner'],0]],
+ ['d','ba',[['prd','Principal Director'],['prc','Principal Commissioner'],0]],
+ ['e','c',[['d','Director'],['c','Commissioner'],['ca','Commissioner (Appeals)']]],
+ ['f','cc',[['ad','Additional Director'],['ac','Additional Commissioner'],['aca','Additional Commissioner (Appeals)']]],
+ ['g','cca',[['jd','Joint Director'],['jc','Joint Commissioner'],['jca','Joint Commissioner (Appeals)']]],
+ ['h','d',[['dd','Deputy Director'],['dc','Deputy Commissioner'],['x','Deputy Commissioner (Appeals): 1961 only']]],
+ ['i','e',[['asd','Assistant Director'],['asc','Assistant Commissioner'],0]],
+ ['j','f',[['ito','Income-tax Officer',2],0]],
+ ['k','g',[['tro','Tax Recovery Officer',2],0]],
+ ['l','h',[['insp','Inspector of Income-tax',2],0]]];
+const AO=['asd','asc','dd','dc','ito'];
+const scopes=[
+ {id:'ao',n:'Acts as Assessing Officer',c:'2025 s.2(12) · 1961 s.2(7A)',on:AO,cond:['ad','ac','jd','jc'],t:'Assistant or Deputy Commissioners and Directors, and Income-tax Officers, once given jurisdiction under s.241. Additional and Joint Commissioners or Directors act as AO only when directed under s.241(5)(b).'},
+ {id:'board',n:'Instructs all other authorities',c:'2025 s.238, s.239 · 1961 s.118, s.119',on:['cbdt'],t:'The Board fixes who is subordinate to whom by notification and issues orders and instructions that others must follow. It may not require a particular assessment, or interfere with appellate discretion.'},
+ {id:'appoint',n:'Appoints officers below Deputy or Assistant Commissioner',c:'2025 s.237(2) · 1961 s.117(2)',on:[],cond:['cbdt','prdg','dg','prcc','cc','prd','d','prc','c'],t:'The Central Government appoints all income-tax authorities (s.237(1)). It may authorise the Board and these ranks to appoint those below Deputy or Assistant Commissioner.'},
+ {id:'spec',n:'Settles jurisdiction and transfers cases',c:'2025 s.242, s.243 · 1961 s.124, s.127',on:['prdg','dg','prcc','cc','prc','c'],cond:['cbdt'],t:'The "specified income-tax authority" (s.243(7)) decides whether an AO has jurisdiction and moves cases between AOs under it. Directors are not in the group. Where two such authorities disagree, the Board or an authority it names decides.'},
+ {id:'court',n:'Summons and compels evidence like a civil court',c:'2025 s.246(1) · 1961 s.131(1)',on:AO.concat(['jc','ac','jca','aca','ca','c','prc','cc','prcc']),t:'The AO, Joint Commissioner, Joint Commissioner (Appeals), Commissioner (Appeals), Commissioner or Principal Commissioner, and Chief or Principal Chief Commissioner. The Dispute Resolution Panel has the same power. "Joint Commissioner" includes Additional Commissioners (s.2(62)).'},
+ {id:'srch1',n:'Approves a search',c:'2025 s.247(1), s.261(a) · 1961 s.132',on:['prdg','dg','prcc','cc','prd','d','prc','c'],cond:['ad','jd','ac','jc'],t:'The approving authority authorises the officer who searches. The "competent authority" whose reason to believe sets it off (s.261(d)) also includes Joint and Additional Directors and Commissioners, shown dashed.'},
+ {id:'srch2',n:'Carries out a search',c:'2025 s.261(c) · 1961 s.132',on:[],cond:['ad','jd','ac','jc','asd','dd','asc','dc','ito','tro'],t:'The "authorised officer", acting only under an authorisation. A Joint Director or Joint Commissioner so authorised may in turn authorise an Assistant Director, Assistant Commissioner or Income-tax Officer (s.247(1)).'},
+ {id:'appeal',n:'Hears first appeals',c:'2025 s.356, s.357 · 1961 s.246, s.246A',on:['jca','aca','ca'],t:'The Joint Commissioner (Appeals), which includes the Additional rank (s.2(63)), hears appeals from orders of AOs below Joint Commissioner rank. The Commissioner (Appeals) hears the orders listed in s.357.'},
+ {id:'rev',n:'Revises orders',c:'2025 s.377, s.378 · 1961 s.263, s.264',on:['prcc','cc','prc','c'],t:'The "Competent Authority" for revision. s.377: an order of the AO or Transfer Pricing Officer that is erroneous and prejudicial to revenue. s.378: other orders of a subordinate, of its own motion or on the assessee\'s application.'},
+ {id:'tro',n:'Recovers tax by certificate',c:'2025 s.2(107), s.413 · 1961 s.2(44), s.222',on:['tro'],cond:['ito'],t:'A Tax Recovery Officer is an Income-tax Officer authorised in writing by a Principal Chief Commissioner, Chief Commissioner, Principal Commissioner or Commissioner.'}];
+const route=[
+ ['Assessment','2025 s.270, s.271, s.273 · 1961 s.143, s.144, s.144B','The Assessing Officer assesses. In faceless cases the National Faceless Assessment Centre gives the case to an assessment unit, helped by verification, technical and review units that the Board sets up.'],
+ ['First appeal','2025 s.356, s.357 · 1961 s.246, s.246A','To the Joint Commissioner (Appeals) if the AO was below Joint Commissioner rank; otherwise to the Commissioner (Appeals) for the orders s.357 lists.'],
+ ['Appellate Tribunal','2025 s.361–s.364 · 1961 s.252–s.255','Benches of one Judicial and one Accountant Member. One member may sit alone where the assessed income is no more than ₹50 lakh.'],
+ ['High Court','2025 s.365, s.366 · 1961 s.260A','Only if the case involves a substantial question of law. Heard by at least two judges.'],
+ ['Supreme Court','2025 s.367 · 1961 s.261','If the High Court certifies the case fit for appeal.']];
+const xw=[
+ ['Classes of authority','s.236','s.116','The twelve ranks in this chart'],
+ ['Appointment','s.237','s.117','Central Government appoints; may delegate below Deputy Commissioner'],
+ ['Control','s.238','s.118','Board fixes subordination by notification'],
+ ['Instructions','s.239','s.119','Board instructions bind; two limits'],
+ ['Jurisdiction','s.241','s.120','By area, persons, incomes or cases, as the Board directs'],
+ ['AO jurisdiction','s.242','s.124','Place of business or residence; disputes go to the specified authority'],
+ ['Transfer of cases','s.243','s.127','Specified authority moves cases between AOs'],
+ ['Change of incumbent','s.244','s.129','Successor continues; assessee may ask to be reheard'],
+ ['Faceless jurisdiction','s.245','s.130','Central Government scheme for faceless exercise of ss.241–244'],
+ ['Civil-court powers','s.246','s.131','Discovery, summons, production of evidence'],
+ ['Search','s.247, s.261','s.132','Who approves and who searches'],
+ ['Faceless assessment','s.273','s.144B','NaFAC and its four kinds of unit'],
+ ['Dispute Resolution Panel','s.275','s.144C','Three Principal Commissioners or Commissioners'],
+ ['First appeals','s.356, s.357','s.246, s.246A','Joint Commissioner (Appeals), Commissioner (Appeals)'],
+ ['Appellate Tribunal','s.361–s.364','s.252–s.255','Constitution, appeals, orders, benches'],
+ ['High Court','s.365, s.366','s.260A','Substantial question of law; two judges'],
+ ['Supreme Court','s.367','s.261','On the High Court\'s certificate'],
+ ['Revision','s.377, s.378','s.263, s.264','Competent Authority for revision'],
+ ['Assessing Officer','s.2(12)','s.2(7A)','Definition'],
+ ['Tax Recovery Officer','s.2(107)','s.2(44)','Definition']];
+const $=id=>document.getElementById(id);
+$('rungs').innerHTML=rows.map(([k,k61,cells])=>'<div class="rung"><div class="cl"><b>('+k+')</b><br><small>1961 ('+k61+')</small></div>'+cells.map(c=>{if(c===0)return'';if(!c)return'<div class="cell blank"></div>';const[id,t,sp]=c;return'<div class="cell'+(id==='x'?' gone':'')+(sp?' s'+sp:'')+'" data-id="'+id+'">'+t+'</div>'}).join('')+(cells.length===2&&cells[1]===0&&cells[0][2]===2?'<div class="cell blank"></div>':'')+(cells.length===3&&cells[2]===0?'<div class="cell blank"></div>':'')+'</div>').join('');
+$('chips').innerHTML=scopes.map(s=>'<button class="chip" role="radio" aria-checked="false" id="sc-'+s.id+'" data-s="'+s.id+'">'+s.n+'<span>'+(s.on.length+(s.cond||[]).length)+'</span></button>').join('');
+$('route').innerHTML=route.map(([h,c,t])=>'<div class="stop"><h3>'+h+'</h3><p class="cite">'+c+'</p><p>'+t+'</p></div>').join('');
+$('xwalk').innerHTML=xw.map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n">'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('');
+for(const tr of $('xwalk').closest('table').querySelectorAll('tbody tr'))[...tr.cells].forEach((c,i)=>c.dataset.l=['Rule','2025 Act','1961 Act','What it settles'][i]);
+const pick=id=>{const s=scopes.find(x=>x.id===id)||scopes[0];
+ for(const c of document.querySelectorAll('.cell[data-id]')){c.classList.toggle('on',s.on.includes(c.dataset.id));c.classList.toggle('cond',(s.cond||[]).includes(c.dataset.id))}
+ for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-checked',b.dataset.s===s.id);
+ $('detail').innerHTML='<h3>'+s.n+'</h3><p class="cite">'+s.c+'</p><p>'+s.t+'</p>';
+ try{localStorage.setItem('ita-scope',s.id)}catch(e){}};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(b.dataset.s)});
+$('chips').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;const bs=[...document.querySelectorAll('.chip')];let i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();i=(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:bs.length-1))%bs.length;bs[i].focus();pick(bs[i].dataset.s)});
+let start='ao';try{start=localStorage.getItem('ita-scope')||'ao'}catch(e){}
+pick(start);
+}
+</script>
+</body>
+</html>

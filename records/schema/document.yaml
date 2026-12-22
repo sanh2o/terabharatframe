@@ -1,0 +1,52 @@
+name: document
+version: 0.1
+doc: One record per work (an Act, a circular, a judgment). corpus/manifest/<id>.yaml. Bytes live in ~/tbdata/blobs/<ab>/<cd>/<sha256>.
+fields:
+  id:              {type: slug, required: true, doc: "Stable work id, equals the file name"}
+  title:           {type: str, required: true}
+  doc_type:        {type: enum, required: true,
+                    values: [Constitution, Act, Rules, Notification, Circular, Order, Manual, Form, Judgment, Treaty, Directory]}
+  issuer:          {type: ref, to: node}
+  date_issued:     {type: date}
+  languages:       {type: list, item: {type: enum, values: [en, hi]}}
+  decision:        {type: enum, values: [KEEP, POINTER, SKIP], required: true}
+  decided_by:      {type: enum, values: [rule, model, human], required: true}
+  decision_reason: {type: str, required: true}
+  license:         {type: str, required: true,
+                    doc: "Terms of the copy we hold or point to, e.g. 'Govt of India', 'CC-BY-4.0 (Dattam Labs)', 'Public.Resource.Org'"}
+  canonical_url:   {type: url, required: true, doc: "Official page the work is published at"}
+  pointer_url:     {type: url, doc: "Required for POINTER: the trusted archive copy"}
+  versions:
+    type: list
+    doc: "Append-only. Required (>=1) for KEEP. A new sha256 at the same URL = a new version, never an overwrite."
+    item:
+      type: obj
+      fields:
+        sha256:     {type: sha256, required: true}
+        fetched_at: {type: datetime, required: true, doc: "UTC, ISO 8601"}
+        source_url: {type: url, required: true, doc: "Exact URL the bytes came from"}
+        bytes:      {type: int, required: true}
+        mime:       {type: str, required: true}
+        fetched_by: {type: str, required: true, doc: "script@git-sha"}
+        note:       {type: str}
+  notes: {type: str}
+# Illustrative only: the hash is a placeholder, nothing was fetched.
+example:
+  id: example-circular
+  title: Example CBDT circular
+  doc_type: Circular
+  issuer: cbdt
+  date_issued: 2026-01-01
+  languages: [en]
+  decision: KEEP
+  decided_by: rule
+  decision_reason: CBDT circular, primary text, small
+  license: Govt of India
+  canonical_url: https://incometaxindia.gov.in/
+  versions:
+    - sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+      fetched_at: 2026-01-02T10:00:00Z
+      source_url: https://incometaxindia.gov.in/example.pdf
+      bytes: 123456
+      mime: application/pdf
+      fetched_by: fetch.py@0000000

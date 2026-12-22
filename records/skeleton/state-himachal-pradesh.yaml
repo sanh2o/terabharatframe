@@ -1,0 +1,13 @@
+id: state-himachal-pradesh
+type: Body
+kind: instance
+instance_of: state
+name: Himachal Pradesh
+level: State
+domains: []
+official_ids:
+  lgd: '2'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 2

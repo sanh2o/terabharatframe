@@ -1,0 +1,13 @@
+id: state-assam
+type: Body
+kind: instance
+instance_of: state
+name: Assam
+level: State
+domains: []
+official_ids:
+  lgd: '18'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 18

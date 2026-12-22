@@ -1,0 +1,18 @@
+# Shared field specs. Types: str, slug, date, datetime, int, url, sha256, enum, list, map, obj, ref.
+name: common
+version: 0
+defs:
+  basis:
+    type: obj
+    doc: A pointer into a document that supports a claim.
+    fields:
+      doc:     {type: ref, to: doc, required: true, doc: "Document id in corpus/manifest/"}
+      locator: {type: str, required: true, doc: "Section, article, para or page, e.g. 's.144B', 'Art.124'"}
+      note:    {type: str}
+  verified:
+    type: obj
+    fields:
+      by: {type: str, required: true}
+      on: {type: date, required: true}
+  status: {type: enum, values: [stub, sourced, verified], required: true,
+           doc: "stub = placeholder; sourced = every basis doc is in the manifest; verified = a human checked it"}

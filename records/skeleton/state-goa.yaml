@@ -1,0 +1,13 @@
+id: state-goa
+type: Body
+kind: instance
+instance_of: state
+name: Goa
+level: State
+domains: []
+official_ids:
+  lgd: '30'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 30

@@ -1,0 +1,13 @@
+id: state-meghalaya
+type: Body
+kind: instance
+instance_of: state
+name: Meghalaya
+level: State
+domains: []
+official_ids:
+  lgd: '17'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 17

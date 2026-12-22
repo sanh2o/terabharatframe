@@ -1,0 +1,11 @@
+id: itat
+type: Court
+name: Income Tax Appellate Tribunal
+aka: [ITAT]
+level: Union
+domains: [justice, tax]
+parent: dla
+official_ids: {}
+status: sourced
+sources:
+  - {doc: it-act-1961, locator: "s.252"}

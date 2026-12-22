@@ -1,0 +1,10 @@
+id: dor
+type: Body
+name: Department of Revenue
+level: Union
+domains: [tax]
+parent: mof
+official_ids: {}
+status: stub
+sources:
+  - {doc: aobr-1961, locator: "Second Schedule, Ministry of Finance, Department of Revenue"}

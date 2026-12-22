@@ -1,0 +1,13 @@
+id: ut-chandigarh
+type: Body
+kind: instance
+instance_of: ut
+name: Chandigarh
+level: State
+domains: []
+official_ids:
+  lgd: '4'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 4

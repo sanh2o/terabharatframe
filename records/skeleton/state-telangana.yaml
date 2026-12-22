@@ -1,0 +1,13 @@
+id: state-telangana
+type: Body
+kind: instance
+instance_of: state
+name: Telangana
+level: State
+domains: []
+official_ids:
+  lgd: '36'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 36

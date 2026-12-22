@@ -1,0 +1,13 @@
+id: ut-jammu-and-kashmir
+type: Body
+kind: instance
+instance_of: ut
+name: Jammu And Kashmir
+level: State
+domains: []
+official_ids:
+  lgd: '1'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 1

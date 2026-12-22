@@ -1,0 +1,12 @@
+id: nafac
+type: Body
+name: National Faceless Assessment Centre
+aka: [NaFAC]
+level: Union
+domains: [tax]
+parent: cbdt
+official_ids: {}
+status: sourced
+sources:
+  - {doc: it-act-1961, locator: "s.144B"}
+notes: Intermediate levels (Pr. CCIT and below) to be filled in pilot step 4. 2025 Act section to map at corpus seed.

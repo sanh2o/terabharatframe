@@ -1,0 +1,12 @@
+id: it-jcit-a
+type: Office
+name: Joint Commissioner of Income-tax (Appeals)
+aka: ["JCIT(A)"]
+level: Union
+domains: [tax]
+parent: cbdt
+official_ids: {}
+status: sourced
+sources:
+  - {doc: it-act-1961, locator: "s.246", note: "As substituted by Finance Act 2023 (not confirmed from it-act-1961 v2 footnotes)"}
+notes: Start date (believed 2023-04-01) to verify; not set as valid_from until sourced.

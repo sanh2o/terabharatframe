@@ -1,0 +1,13 @@
+id: state-bihar
+type: Body
+kind: instance
+instance_of: state
+name: Bihar
+level: State
+domains: []
+official_ids:
+  lgd: '10'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 10

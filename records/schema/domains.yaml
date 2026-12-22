@@ -1,0 +1,179 @@
+# Fixed set of functional domains (dashboard columns). Domains span every level, Union to Local.
+# Each is defined once by its sources: Union departments (AoB Rules, First Schedule), Constitution
+# 7th Schedule entries (List I Union / II State / III Concurrent) and 11th/12th Schedule items (local bodies).
+# Departments stay nodes in the parent chain; they are not domains.
+# Changing this list needs a DECISIONS.md line first. 2026-10-18: every locator checked against aobr-1961 v1
+# (Series 386, 22 Jul 2026) and constitution v1 (as on 1 May 2026). Matches are `sourced`; `verified` awaits a human.
+name: domains
+version: 0.2
+fields:
+  name:    {type: str, required: true}
+  status:  {$def: status}
+  sources: {type: list, required: true, item: {$def: basis}}
+  notes:   {type: str}
+  verified: {$def: verified, doc: "Set by a human only"}
+domains:
+  tax:
+    name: Tax
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Finance, Department of Revenue", note: "CBDT, CBIC"}
+      - {doc: constitution, locator: "Sch.VII List I e.82-92B, 97"}
+      - {doc: constitution, locator: "Sch.VII List II e.46-63", note: "State taxes, e.g. stamp duty, alcohol excise, profession tax"}
+      - {doc: constitution, locator: "Art.246A", note: "GST"}
+      - {doc: constitution, locator: "Art.243H, Art.243X", note: "Panchayat and municipal taxes, e.g. property tax"}
+  finance:
+    name: Finance
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Finance, Departments of Economic Affairs, Expenditure, Financial Services, DIPAM, Public Enterprises"}
+      - {doc: constitution, locator: "Sch.VII List I e.35-38, 43-48, 76"}
+      - {doc: constitution, locator: "Sch.VII List II e.43"}
+      - {doc: constitution, locator: "Art.280, Art.243I, Art.243Y", note: "Finance Commissions"}
+  justice:
+    name: Law and Justice
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Law and Justice, Departments of Legal Affairs, Justice, Legislative Department"}
+      - {doc: constitution, locator: "Sch.VII List I e.77-79, 95"}
+      - {doc: constitution, locator: "Sch.VII List II e.3, 65"}
+      - {doc: constitution, locator: "Sch.VII List III e.1, 2, 11A, 13"}
+  home:
+    name: Home and Police
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Home Affairs"}
+      - {doc: constitution, locator: "Sch.VII List I e.2A, 8"}
+      - {doc: constitution, locator: "Sch.VII List II e.1, 2, 4"}
+      - {doc: constitution, locator: "Sch.XII item 7", note: "Fire services"}
+  defence:
+    name: Defence
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Defence"}
+      - {doc: constitution, locator: "Sch.VII List I e.1-7"}
+  external:
+    name: External Affairs
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of External Affairs"}
+      - {doc: constitution, locator: "Sch.VII List I e.10-21"}
+  administration:
+    name: General Administration and Elections
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Personnel, Public Grievances and Pensions; Cabinet Secretariat"}
+      - {doc: constitution, locator: "Sch.VII List I e.70, 72"}
+      - {doc: constitution, locator: "Sch.VII List II e.37, 41"}
+      - {doc: constitution, locator: "Art.324, Art.243K, Art.243ZA", note: "Election commissions"}
+      - {doc: constitution, locator: "Sch.XII item 16", note: "Vital statistics"}
+  land:
+    name: Land and Revenue
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Rural Development, Department of Land Resources"}
+      - {doc: constitution, locator: "Sch.VII List II e.18, 45", note: "Land, land revenue, land records"}
+      - {doc: constitution, locator: "Sch.VII List III e.6, 42"}
+      - {doc: constitution, locator: "Sch.XI item 2; Sch.XII items 1, 2"}
+  agriculture:
+    name: Agriculture and Allied
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Agriculture and Farmers Welfare; Ministry of Fisheries, Animal Husbandry and Dairying"}
+      - {doc: constitution, locator: "Sch.VII List II e.14, 15, 21, 28"}
+      - {doc: constitution, locator: "Sch.XI items 1, 4, 5, 22"}
+  water:
+    name: Water
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Jal Shakti"}
+      - {doc: constitution, locator: "Sch.VII List I e.56"}
+      - {doc: constitution, locator: "Sch.VII List II e.17"}
+      - {doc: constitution, locator: "Sch.XI items 3, 11; Sch.XII item 5"}
+  health:
+    name: Health
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Health and Family Welfare; Ministry of Ayush"}
+      - {doc: constitution, locator: "Sch.VII List I e.81"}
+      - {doc: constitution, locator: "Sch.VII List II e.6"}
+      - {doc: constitution, locator: "Sch.VII List III e.16, 18, 19, 20A, 26"}
+      - {doc: constitution, locator: "Sch.XI items 23, 24; Sch.XII items 6, 18"}
+  education:
+    name: Education and Culture
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Education; Ministry of Culture"}
+      - {doc: constitution, locator: "Sch.VII List I e.62-66"}
+      - {doc: constitution, locator: "Sch.VII List II e.12"}
+      - {doc: constitution, locator: "Sch.VII List III e.25"}
+      - {doc: constitution, locator: "Sch.XI items 17-21; Sch.XII item 13"}
+  welfare:
+    name: Social Welfare
+    status: sourced
+    notes: "2026-10-18: List III e.20A (family planning) dropped, it is in health. e.27 (Partition displaced persons) is MHA; e.28 (endowments) is cross-cutting"
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Social Justice and Empowerment; Ministry of Women and Child Development; Ministry of Tribal Affairs; Ministry of Minority Affairs"}
+      - {doc: constitution, locator: "Sch.VII List II e.9"}
+      - {doc: constitution, locator: "Sch.VII List III e.15, 23", note: "Nomadic and migratory tribes, vagrancy; social security and social insurance"}
+      - {doc: constitution, locator: "Sch.XI items 16, 25-27; Sch.XII items 9-11"}
+  food:
+    name: Food and Civil Supplies
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Consumer Affairs, Food and Public Distribution"}
+      - {doc: constitution, locator: "Sch.VII List III e.33"}
+      - {doc: constitution, locator: "Sch.XI item 28"}
+  labour:
+    name: Labour and Employment
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Labour and Employment; Ministry of Skill Development and Entrepreneurship"}
+      - {doc: constitution, locator: "Sch.VII List I e.55"}
+      - {doc: constitution, locator: "Sch.VII List III e.22, 24"}
+      - {doc: constitution, locator: "Sch.XI item 18"}
+  industry:
+    name: Industry and Commerce
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Commerce and Industry; Ministry of MSME; Ministry of Textiles; Ministry of Mines"}
+      - {doc: constitution, locator: "Sch.VII List I e.7, 41-43, 49, 52, 54"}
+      - {doc: constitution, locator: "Sch.VII List II e.24, 26, 27"}
+      - {doc: constitution, locator: "Sch.XI items 8, 9"}
+  transport:
+    name: Transport and Roads
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Road Transport and Highways; Ministry of Railways; Ministry of Civil Aviation; Ministry of Ports, Shipping and Waterways"}
+      - {doc: constitution, locator: "Sch.VII List I e.22-30"}
+      - {doc: constitution, locator: "Sch.VII List II e.13"}
+      - {doc: constitution, locator: "Sch.VII List III e.35"}
+      - {doc: constitution, locator: "Sch.XI item 13; Sch.XII items 4, 17"}
+  energy:
+    name: Energy
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Power; Ministry of New and Renewable Energy; Ministry of Coal; Ministry of Petroleum and Natural Gas; Department of Atomic Energy"}
+      - {doc: constitution, locator: "Sch.VII List I e.6, 53"}
+      - {doc: constitution, locator: "Sch.VII List III e.38"}
+      - {doc: constitution, locator: "Sch.XI items 12, 14, 15"}
+  environment:
+    name: Environment and Forests
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Environment, Forest and Climate Change"}
+      - {doc: constitution, locator: "Sch.VII List III e.17A, 17B"}
+      - {doc: constitution, locator: "Sch.XI items 6, 7; Sch.XII item 8"}
+  development:
+    name: Rural and Urban Development
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Rural Development, Department of Rural Development; Ministry of Panchayati Raj; Ministry of Housing and Urban Affairs"}
+      - {doc: constitution, locator: "Sch.VII List II e.5", note: "Local government"}
+      - {doc: constitution, locator: "Sch.XI items 10, 29; Sch.XII items 3, 12, 14, 15"}
+  communications:
+    name: Communications and IT
+    status: sourced
+    sources:
+      - {doc: aobr-1961, locator: "First Schedule: Ministry of Communications; Ministry of Electronics and Information Technology; Ministry of Information and Broadcasting"}
+      - {doc: constitution, locator: "Sch.VII List I e.31"}

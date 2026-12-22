@@ -1,0 +1,12 @@
+id: it-cit-a
+type: Office
+name: Commissioner of Income-tax (Appeals)
+aka: ["CIT(A)"]
+level: Union
+domains: [tax]
+parent: cbdt
+official_ids: {}
+status: sourced
+sources:
+  - {doc: it-act-1961, locator: "s.246A"}
+notes: Faceless appeals run through the National Faceless Appeal Centre (not yet modelled). Intermediate levels to fill in step 4.

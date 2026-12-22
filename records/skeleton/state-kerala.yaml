@@ -1,0 +1,13 @@
+id: state-kerala
+type: Body
+kind: instance
+instance_of: state
+name: Kerala
+level: State
+domains: []
+official_ids:
+  lgd: '32'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 32

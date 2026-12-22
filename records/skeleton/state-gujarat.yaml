@@ -1,0 +1,13 @@
+id: state-gujarat
+type: Body
+kind: instance
+instance_of: state
+name: Gujarat
+level: State
+domains: []
+official_ids:
+  lgd: '24'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 24

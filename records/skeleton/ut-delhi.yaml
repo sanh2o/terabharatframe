@@ -1,0 +1,13 @@
+id: ut-delhi
+type: Body
+kind: instance
+instance_of: ut
+name: Delhi
+level: State
+domains: []
+official_ids:
+  lgd: '7'
+status: sourced
+sources:
+- doc: lgd-states
+  locator: State Code 7
